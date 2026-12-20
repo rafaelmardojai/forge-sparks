@@ -355,23 +355,27 @@ export default class Window extends Adw.ApplicationWindow {
      * Mark it as read and withdraw it from desktop inbox
      */
     public async resolveNotification(id: string) {
-        const app = this.get_application();
-        /* Withdraw desktop notification */
-        app?.withdraw_notification(`fs-${id}`);
-
         /* Mark as read */
         const [account, notification] = extractID(id);
-        const success = await this.forges.get(account)?.markAsRead(notification);
-        if (success) {
-            /* Remove it from list model */
-            this.model.removeByID(id);
 
-            /* Drop it from notified ids */
-            if (id in this.notified) {
-                delete this.notified[id];
-                this.notifiedDirty = true;
-                this.saveNotified();
+        try {
+            if (await this.forges.get(account)?.markAsRead(notification)) {
+                /* Remove it from list model */
+                this.model.removeByID(id);
+
+                /* Drop it from notified ids */
+                if (id in this.notified) {
+                    delete this.notified[id];
+                    this.notifiedDirty = true;
+                    this.saveNotified();
+                }
+
+                /* Withdraw desktop notification */
+                this.get_application()?.withdraw_notification(`fs-${id}`);
             }
+        } catch (error) {
+            /* TODO: Notify the user that this failed */
+            console.error(error);
         }
     }
 
