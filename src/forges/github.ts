@@ -239,30 +239,34 @@ export default class GitHub extends Forge {
             }
 
             for (const item of items) {
-                try {
-                    this.getSubjectInfo(item).then((info) => {
-                        const notification = new Notification({
-                            id: super.formatID(item.id),
-                            type: item.subject.type,
-                            unread: item.unread,
-                            updatedAt: info.updated_at ?? item.updated_at,
-                            title: item.subject.title,
-                            repository: item.repository.full_name,
-                            url: info.url,
-                            accountName: this.accountName,
-                            state: info.state,
-                        });
-                        notifications.push(notification);
-
+                this.getSubjectInfo(item)
+                    .then((info) => {
+                        try {
+                            const notification = new Notification({
+                                id: super.formatID(item.id),
+                                type: item.subject.type,
+                                unread: item.unread,
+                                updatedAt: info.updated_at ?? item.updated_at,
+                                title: item.subject.title,
+                                repository: item.repository.full_name,
+                                url: info.url,
+                                accountName: this.accountName,
+                                state: info.state ?? null,
+                            });
+                            notifications.push(notification);
+                        } catch (e) {
+                            console.error(e);
+                        }
+                    })
+                    .catch((e) => {
+                        console.error(e);
+                    })
+                    .finally(() => {
                         count--;
                         if (count === 0) {
                             resolve(notifications);
                         }
                     });
-                } catch (e) {
-                    count--;
-                    console.error(e);
-                }
             }
         });
     }
