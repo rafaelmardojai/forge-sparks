@@ -2,6 +2,10 @@
     margin: 24px 12px;
 }
 
+row.notification {
+    padding: 6px 12px;
+}
+
 .closed {
     color: oklab(from var(--accent-slate) var(--standalone-color-oklab));
 }

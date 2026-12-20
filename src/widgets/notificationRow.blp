@@ -6,12 +6,14 @@ template $Gjs_NotificationRow : ListBoxRow {
     tooltip-text: bind template.title;
     notify::parent => $onParent();
 
+    styles ["notification"]
+
     Box {
         orientation: horizontal;
         spacing: 6;
         valign: center;
 
-        styles ["header"]
+        styles ["content"]
 
         Stack iconStack {
             StackPage {
@@ -82,5 +84,4 @@ template $Gjs_NotificationRow : ListBoxRow {
             }
         }
     }
-
 }
