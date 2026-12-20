@@ -185,142 +185,157 @@ export default class Window extends Adw.ApplicationWindow {
      * The timeout event source ID is stored in $this.subscribeSource.
      */
     public async subscribe() {
+        /* Avoid concurrent executions, schedule a re-fetch instead */
+        if (this.fetching) {
+            this.reFetch = true;
+            return;
+        }
+
         this.fetching = true;
         this.fetchError = false;
         this.networkError = false;
 
-        const app = this.get_application();
+        try {
+            const app = this.get_application();
 
-        if (this.retryHandler != null) {
-            accounts.disconnect(this.retryHandler);
-        }
+            if (this.retryHandler != null) {
+                accounts.disconnect(this.retryHandler);
+                this.retryHandler = null;
+            }
 
-        /* Resolve token error */
-        if (this.authFailed && !accounts.getAccounts().includes(this.authFailed)) {
-            this.resolveTokenError();
-        }
+            /* Resolve token error */
+            if (this.authFailed && !accounts.getAccounts().includes(this.authFailed)) {
+                this.resolveTokenError();
+            }
 
-        /* If not accounts found, show setup view and return */
-        if (!accounts.get_n_items()) {
-            this.reconcileNotified([]);
-            this._mainStack.set_visible_child_name('setup');
-            /* Re-call this function if the account model changes in the future */
-            this.retryHandler = accounts.connect('items-changed', () => {
-                this.subscribe();
-            });
-            return;
-        }
+            /* If not accounts found, show setup view and return */
+            if (!accounts.get_n_items()) {
+                this.reconcileNotified([]);
+                this._mainStack.set_visible_child_name('setup');
+                /* Re-call this function if the account model changes in the future */
+                this.retryHandler = accounts.connect('items-changed', () => {
+                    this.subscribe();
+                });
+                return;
+            }
 
-        const fetchedAccounts: string[] = [];
+            const fetchedAccounts: string[] = [];
 
-        /* Loop accounts model */
-        for (var i = 0; i < accounts.get_n_items(); i++) {
-            const account = accounts.get_item(i) as Account;
+            /* Loop accounts model */
+            for (let i = 0; i < accounts.get_n_items(); i++) {
+                const account = accounts.get_item(i) as Account;
 
-            /* Init a corresponding forge instance for the account if isn't yet */
-            if (!this.forges.has(account.id)) {
+                /* Init a corresponding forge instance for the account if isn't yet */
+                if (!this.forges.has(account.id)) {
+                    try {
+                        const token = await accounts.getAccountToken(account.id);
+                        const instance = new FORGES[account.forge as string](
+                            account.url as string,
+                            token,
+                            account.id,
+                            account.userId,
+                            account.displayName,
+                        );
+
+                        this.forges.set(account.id, instance);
+                        this.model.addModel(account.id, instance);
+
+                        /* Fetch user ID for older accounts (Forge Sparks =< 0.2) */
+                        if (account.userId === 0) {
+                            const [userId, _username] = await instance.getUser();
+                            account.userId = userId; // Update user ID on account
+                            instance.userId = userId; // Update user ID on existing forge instance
+                        }
+                    } catch (error) {
+                        /* TODO: Notify the user that this failed */
+                        console.error(error);
+                    }
+                }
+
+                /* Get notifications from forge */
                 try {
-                    const token = await accounts.getAccountToken(account.id);
-                    const instance = new FORGES[account.forge as string](
-                        account.url as string,
-                        token,
-                        account.id,
-                        account.userId,
-                        account.displayName,
-                    );
+                    const forge = this.forges.get(account.id);
+                    await forge?.getNotifications();
+                    if (forge) fetchedAccounts.push(account.id);
 
-                    this.forges.set(account.id, instance);
-                    this.model.addModel(account.id, instance);
-
-                    /* Fetch user ID for older accounts (Forge Sparks =< 0.2) */
-                    if (account.userId === 0) {
-                        const [userId, _username] = await instance.getUser();
-                        account.userId = userId; // Update user ID on account
-                        instance.userId = userId; // Update user ID on existing forge instance
+                    /* Reset failed state */
+                    if (this.authFailed == account.id) {
+                        this.resolveTokenError(account);
                     }
                 } catch (error) {
-                    /* TODO: Notify the user that this failed */
-                    console.error(error);
+                    this.fetchError = true;
+                    if (error instanceof GLib.Error) {
+                        if (
+                            error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NETWORK_UNREACHABLE) ||
+                            error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.TIMED_OUT) ||
+                            error.matches(Gio.ResolverError, Gio.ResolverError.NOT_FOUND)
+                        ) {
+                            this.networkError = true;
+                        }
+                        console.error(error);
+                    } else if (error === 'FailedForgeAuth') {
+                        /* Update state */
+                        this.authFailed = account.id;
+                        account.authFailed = true;
+
+                        /* Remove account from instances list */
+                        this.forges.delete(account.id);
+
+                        /* Display error */
+                        const title = Format.vprintf(_('Account %s authentication failed!'), [account.displayName]);
+                        const description = _('The token may have been revoked or expired.');
+
+                        /* Show error banner */
+                        this._accountBanner.title = title + '\n' + description;
+                        this._accountBanner.revealed = true;
+
+                        /* Send notification */
+                        if (!this.is_active && !this.authErrorNotified) {
+                            const notification = new Gio.Notification();
+                            notification.set_title(title);
+                            notification.set_body(description);
+                            notification.set_default_action('app.activate');
+                            notification.add_button(_('Accounts'), 'app.accounts');
+                            app?.send_notification('forge-sparks-error-auth', notification);
+                            this.authErrorNotified = true;
+                        }
+                    } else {
+                        console.error(error);
+                    }
                 }
             }
 
-            /* Get notifications from forge */
-            try {
-                const forge = this.forges.get(account.id);
-                await forge?.getNotifications();
-                if (forge) fetchedAccounts.push(account.id);
+            /* Reconcile notified ids with successfully fetched accounts */
+            this.reconcileNotified(fetchedAccounts);
 
-                /* Reset failed state */
-                if (this.authFailed == account.id) {
-                    this.resolveTokenError(account);
-                }
-            } catch (error) {
-                this.fetchError = true;
-                if (error instanceof GLib.Error) {
-                    if (
-                        error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NETWORK_UNREACHABLE) ||
-                        error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.TIMED_OUT) ||
-                        error.matches(Gio.ResolverError, Gio.ResolverError.NOT_FOUND)
-                    ) {
-                        this.networkError = true;
-                    }
-                    console.error(error);
-                } else if (error === 'FailedForgeAuth') {
-                    /* Update state */
-                    this.authFailed = account.id;
-                    account.authFailed = true;
-
-                    /* Remove account from instances list */
-                    this.forges.delete(account.id);
-
-                    /* Display error */
-                    const title = Format.vprintf(_('Account %s authentication failed!'), [account.displayName]);
-                    const description = _('The token may have been revoked or expired.');
-
-                    /* Show error banner */
-                    this._accountBanner.title = title + '\n' + description;
-                    this._accountBanner.revealed = true;
-
-                    /* Send notification */
-                    if (!this.is_active && !this.authErrorNotified) {
-                        const notification = new Gio.Notification();
-                        notification.set_title(title);
-                        notification.set_body(description);
-                        notification.set_default_action('app.activate');
-                        notification.add_button(_('Accounts'), 'app.accounts');
-                        app?.send_notification('forge-sparks-error-auth', notification);
-                        this.authErrorNotified = true;
-                    }
-                } else {
-                    console.error(error);
-                }
-            }
+            /* Show notifications */
+            this._mainStack.set_visible_child_name('notifications');
+        } catch (error) {
+            console.error(error);
+        } finally {
+            this.fetching = false;
         }
 
-        /* Reconcile notified ids with successfully fetched accounts */
-        this.reconcileNotified(fetchedAccounts);
-
-        /* Show notifications */
-        this._mainStack.set_visible_child_name('notifications');
-
-        if (!this.reFetch) {
+        if (this.reFetch) {
+            this.reFetch = false;
+            this.subscribe();
+        } else {
             /* Add timeout to run this function again */
             this.subscribeSource = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, this.interval, () => {
+                this.subscribeSource = null;
                 this.subscribe();
                 return GLib.SOURCE_REMOVE;
             });
-        } else {
-            this.reFetch = false;
-            this.subscribe();
         }
-
-        this.fetching = false;
     }
 
     /**
      * Force notification retrieve
      */
     public reload() {
+        /* This might be after a user interaction, show the spinner */
+        this._mainStack.set_visible_child_name('loading');
+
         if (!this.fetching) {
             /* Remove current timeout */
             if (this.subscribeSource != null) {
@@ -332,9 +347,6 @@ export default class Window extends Adw.ApplicationWindow {
         } else {
             this.reFetch = true;
         }
-
-        /* This might be after a user interaction, show the spinner */
-        this._mainStack.set_visible_child_name('loading');
     }
 
     /**
