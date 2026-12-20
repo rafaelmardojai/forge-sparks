@@ -85,12 +85,13 @@ export default class NotificationsList extends GObject.Object implements Gio.Lis
     append(...notifications: Notification[]) {
         if (!notifications.length) return;
 
-        this.notifications.splice(this.notifications.length - 1, 0, ...notifications);
+        const position = this.notifications.length;
+        this.notifications.push(...notifications);
         for (const notification of notifications) {
             this.byId.set(notification.id, notification);
         }
 
-        this.items_changed(this.notifications.length - notifications.length, 0, notifications.length);
+        this.items_changed(position, 0, notifications.length);
     }
 
     /**
