@@ -69,6 +69,9 @@ export default class Window extends Adw.ApplicationWindow {
     /** Store the handler of the notifications retry signal */
     private retryHandler: number | null = null;
 
+    /** Store the open new account dialog */
+    private accountDialog: AccountDialog | null = null;
+
     static {
         GObject.registerClass(
             {
@@ -487,8 +490,13 @@ export default class Window extends Adw.ApplicationWindow {
      * Open a dialog to add an account
      */
     protected onNewAccount() {
-        const dialog = new AccountDialog();
-        dialog.present(this);
+        if (this.accountDialog) return;
+
+        this.accountDialog = new AccountDialog();
+        this.accountDialog.present(this);
+        this.accountDialog.connect('closed', () => {
+            this.accountDialog = null;
+        });
     }
 
     /**
