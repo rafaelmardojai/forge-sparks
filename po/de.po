@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-14 19:58-0500\n"
+"POT-Creation-Date: 2026-12-20 17:51-0500\n"
 "PO-Revision-Date: 2024-10-13 02:16+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/forge-sparks/"
@@ -20,12 +20,13 @@ msgstr ""
 "X-Generator: Weblate 5.8-dev\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
-#: data/com.mardojai.ForgeSparks.desktop.in.in:3 src/window.blp:40
+#: data/com.mardojai.ForgeSparks.desktop.in.in:3
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:7 src/window.blp:40
 msgid "Forge Sparks"
 msgstr "Forge Sparks"
 
 #: data/com.mardojai.ForgeSparks.desktop.in.in:4
-#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.js:164
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.ts:176
 msgid "Get Git forges notifications"
 msgstr "Git-Forges-Benachrichtigungen erhalten"
 
@@ -67,7 +68,7 @@ msgstr "Hauptmenü"
 msgid "Welcome to Forge Sparks"
 msgstr "Willkommen bei Forge Sparks"
 
-#: src/window.blp:68 src/widgets/accountsDialog.blp:39
+#: src/window.blp:68 src/widgets/accountsDialog.blp:40
 msgid "Add an account to receive notifications from"
 msgstr "Fügen Sie ein Konto hinzu, um Benachrichtigungen zu erhalten"
 
@@ -79,7 +80,7 @@ msgstr "Konto hinzufügen …"
 msgid "Mark all as Read"
 msgstr "Alle als gelesen markieren"
 
-#: src/window.blp:162 src/window.js:229 src/widgets/accountsDialog.blp:5
+#: src/window.blp:162 src/window.ts:301 src/widgets/accountsDialog.blp:5
 msgid "Accounts"
 msgstr "Konten"
 
@@ -87,29 +88,27 @@ msgstr "Konten"
 msgid "No Notifications to Show"
 msgstr "Keine Benachrichtigungen anzuzeigen"
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on background."
 msgstr "Erlauben Sie Forge Sparks die Ausführung im Hintergrund."
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on startup."
 msgstr "Erlauben Sie Forge Sparks beim Hochfahren zu starten."
 
 #. *
 #. * Set background status message
-#. *
-#. * @param {String} message
 #.
-#: src/util.js:82
+#: src/util.ts:84
 msgid "Monitoring new notifications"
 msgstr "Beobachten neuer Benachrichtigungen"
 
-#: src/util.js:105 src/util.js:146
+#: src/util.ts:104 src/util.ts:143
 msgid "now"
 msgstr "Jetzt"
 
 #. Translators: relative date
-#: src/util.js:110
+#: src/util.ts:108
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -117,7 +116,7 @@ msgstr[0] "Vor %d Minute"
 msgstr[1] "Vor %d Minuten"
 
 #. Translators: relative date
-#: src/util.js:117
+#: src/util.ts:115
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -125,7 +124,7 @@ msgstr[0] "Vor %d Stunde"
 msgstr[1] "Vor %d Stunden"
 
 #. Translators: relative date
-#: src/util.js:124
+#: src/util.ts:122
 #, javascript-format
 msgid "yesterday"
 msgid_plural "%d days ago"
@@ -133,7 +132,7 @@ msgstr[0] "Gestern"
 msgstr[1] "Vor %d Tagen"
 
 #. Translators: relative date
-#: src/util.js:131
+#: src/util.ts:129
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -141,48 +140,69 @@ msgstr[0] "Vor %d Woche"
 msgstr[1] "Vor %d Wochen"
 
 #. Translators: relative date, %s is date formatted as "May 01, 2022"
-#: src/util.js:137 src/util.js:141
+#: src/util.ts:135 src/util.ts:138
 #, javascript-format
 msgid "on %s"
 msgstr "Am %s"
 
-#: src/window.js:215
+#. Display error
+#: src/window.ts:288
 #, javascript-format
 msgid "Account %s authentication failed!"
 msgstr "Authentifizierung des Kontos %s fehlgeschlagen!"
 
-#: src/window.js:217
+#: src/window.ts:289
 msgid "The token may have been revoked or expired."
 msgstr "Das Token kann widerrufen worden oder abgelaufen sein."
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:162
+#: src/application.ts:174
 msgid "translator-credits"
 msgstr ""
 "FineFindus https://github.com/FineFindus\n"
 "Gabriel Brand <gabr.brand@gmail.com>"
 
-#: src/gtk/help-overlay.blp:11
+#: src/shortcuts-dialog.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Allgemein"
 
-#: src/gtk/help-overlay.blp:15
+#: src/shortcuts-dialog.blp:10
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Open menu"
+msgid "Open Menu"
 msgstr "Menü öffnen"
 
-#: src/gtk/help-overlay.blp:20
+#: src/shortcuts-dialog.blp:15
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
-msgstr "Tastenkürzel"
+msgid "Reload Notifications"
+msgstr "Keine Benachrichtigungen anzuzeigen"
 
-#: src/gtk/help-overlay.blp:25
+#: src/shortcuts-dialog.blp:20
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Preferences"
+msgstr "_Einstellungen"
+
+#: src/shortcuts-dialog.blp:25
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Accounts"
+msgstr "Konten"
+
+#: src/shortcuts-dialog.blp:30
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
+msgstr "_Tastenkürzel"
+
+#: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Beenden"
 
-#: src/forges/github.js:32
+#: src/forges/github.ts:47
 #, javascript-format
 msgid ""
 "You can generate a new personal access token from <a href=\"%s\">GitHub "
@@ -194,8 +214,7 @@ msgstr ""
 "Informationen finden Sie unter \"<a href=\"%s\">Erstellen eines persönlichen "
 "Zugriffstoken</a>\"."
 
-#. GitHub access token help
-#: src/forges/github.js:37
+#: src/forges/github.ts:54
 msgid ""
 "Forge Sparks requires a <b>classic</b> access token (for general use) with "
 "the <i>notifications</i> and <i>read:user</i> scopes granted."
@@ -204,8 +223,7 @@ msgstr ""
 "allgemeinen Gebrauch) mit den Berechtigungen <i>notifications</i> und "
 "<i>read:user</i>."
 
-#. GitHub access token help
-#: src/forges/github.js:40
+#: src/forges/github.ts:59
 msgid ""
 "If you’re working with private repositories, you’ll also need to grant the "
 "full <i>repo</i> scope."
@@ -213,8 +231,7 @@ msgstr ""
 "Wenn Sie mit privaten Repositorys arbeiten, müssen Sie auch den gesamten "
 "<i>repo</i>-Bereich zulassen."
 
-#. Gitea access token help
-#: src/forges/gitea.js:31
+#: src/forges/gitea.ts:31 src/forges/forgejo.ts:28
 msgid ""
 "To generate a new access token from your instance, go to Settings → "
 "Applications and generate a new token."
@@ -222,8 +239,7 @@ msgstr ""
 "Um einen neuen Zugriffstoken von Ihrer Instanz zu generieren, gehen Sie zu "
 "Einstellungen → Anwendungen und generieren Sie einen neuen Token."
 
-#. Gitea access token help
-#: src/forges/gitea.js:34
+#: src/forges/gitea.ts:36
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i> and "
 "<i>read:user</i> scopes granted."
@@ -231,8 +247,16 @@ msgstr ""
 "Forge Sparks erfordert die Berechtigungen <i>read:issue</i>, "
 "<i>write:notification</i> und <i>read:user</i>."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:24
+#: src/forges/forgejo.ts:33
+#, fuzzy
+msgid ""
+"Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
+"<i>read:user</i> and <i>read:repository</i> scopes granted."
+msgstr ""
+"Forge Sparks erfordert die Berechtigungen <i>read:issue</i>, "
+"<i>write:notification</i> und <i>read:user</i>."
+
+#: src/forges/gitlab.ts:26
 msgid ""
 "To generate a new access token from your instance, go to Preferences → "
 "Access Tokens and generate a new token."
@@ -240,8 +264,7 @@ msgstr ""
 "Um einen neuen Zugriffstoken von Ihrer Instanz zu generieren, gehen Sie zu "
 "Einstellungen → Zugriffstoken und generieren Sie einen neuen Token."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:27
+#: src/forges/gitlab.ts:31
 #, fuzzy
 msgid ""
 "Forge Sparks needs <i>read_api</i> scope to read notifications or full "
@@ -250,11 +273,11 @@ msgstr ""
 "Forge Sparks erfordert die Berechtigungen <i>read:issue</i>, "
 "<i>write:notification</i> und <i>read:user</i>."
 
-#: src/model/notification.js:75
+#: src/model/notification.ts:101
 msgid "Mark as Read"
 msgstr "Als gelesen markieren"
 
-#: src/model/notification.js:82
+#: src/model/notification.ts:104
 msgid "Show Forge Sparks"
 msgstr "Forge Sparks anzeigen"
 
@@ -262,55 +285,55 @@ msgstr "Forge Sparks anzeigen"
 msgid "Add Account"
 msgstr "Konto hinzufügen"
 
-#: src/widgets/accountDialog.blp:20
+#: src/widgets/accountDialog.blp:21
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/widgets/accountDialog.blp:27
+#: src/widgets/accountDialog.blp:28
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/widgets/accountDialog.blp:45
+#: src/widgets/accountDialog.blp:46
 msgid "Forge"
 msgstr "Forge"
 
-#: src/widgets/accountDialog.blp:52
+#: src/widgets/accountDialog.blp:53
 msgid "Instance URL"
 msgstr "Instanzadresse"
 
-#: src/widgets/accountDialog.blp:60
+#: src/widgets/accountDialog.blp:61
 msgid "Access Token"
 msgstr "Zugriffstoken"
 
-#: src/widgets/accountDialog.blp:77
+#: src/widgets/accountDialog.blp:78
 msgid "Remove Account"
 msgstr "Konto entfernen"
 
-#: src/widgets/accountDialog.js:74
+#: src/widgets/accountDialog.ts:100
 msgid "Edit Account"
 msgstr "Konto bearbeiten"
 
-#: src/widgets/accountDialog.js:75
+#: src/widgets/accountDialog.ts:101
 msgid "Save"
 msgstr "Speichern"
 
-#: src/widgets/accountDialog.js:232 src/widgets/accountDialog.js:249
+#: src/widgets/accountDialog.ts:250 src/widgets/accountDialog.ts:267
 msgid "Invalid instance url."
 msgstr "Ungültige Instanzadresse."
 
-#: src/widgets/accountDialog.js:268
+#: src/widgets/accountDialog.ts:285
 msgid "Couldn’t authenticate the account"
 msgstr "Konto konnte nicht authentifiziert werden"
 
-#: src/widgets/accountDialog.js:270
+#: src/widgets/accountDialog.ts:287
 msgid "The access token doesn’t have the needed scopes"
 msgstr "Das Zugriffstoken verfügt nicht über die erforderlichen Berechtigungen"
 
-#: src/widgets/accountDialog.js:272
+#: src/widgets/accountDialog.ts:289
 msgid "Unexpected error when creating the account"
 msgstr "Unerwarteter Fehler beim Erstellen des Kontos"
 
-#: src/widgets/accountDialog.js:396
+#: src/widgets/accountDialog.ts:404
 msgid "Unexpected error removing the account"
 msgstr "Unerwarteter Fehler beim Entfernen des Kontos"
 
@@ -326,25 +349,29 @@ msgstr "Beim Hochfahren ausführen"
 msgid "Start Hidden"
 msgstr "Im Hintergrund starten"
 
-#: src/widgets/preferences.js:66
+#: src/widgets/preferences.ts:68
 msgid "The request failed."
 msgstr "Die Anfrage ist fehlgeschlagen."
 
-#: src/widgets/preferences.js:97 src/widgets/preferences.js:128
+#: src/widgets/preferences.ts:100 src/widgets/preferences.ts:132
 msgid "The autostart request failed."
 msgstr "Die Autostart-Anfrage ist fehlgeschlagen."
 
-#: src/widgets/accountsDialog.blp:18
+#: src/widgets/accountsDialog.blp:19
 msgid "Add…"
 msgstr "Hinzufügen …"
 
-#: src/widgets/accountsDialog.blp:38
+#: src/widgets/accountsDialog.blp:39
 msgid "No Accounts"
 msgstr "Keine Konten"
 
-#: src/widgets/accountsDialog.js:70
+#: src/widgets/accountsDialog.ts:69
 msgid "Account authentication failed!"
 msgstr "Konto-Authentifizierung fehlgeschlagen!"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Keyboard shortcuts"
+#~ msgstr "Tastenkürzel"
 
 #~ msgid "Forge Sparks requires the <i>api</i> scopes granted."
 #~ msgstr "Forge Sparks erfordert die Berechtigung <i>api</i>."

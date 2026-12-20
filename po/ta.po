@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-14 19:58-0500\n"
+"POT-Creation-Date: 2026-12-20 17:51-0500\n"
 "PO-Revision-Date: 2026-03-02 09:09+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/forge-sparks/forge-"
@@ -20,12 +20,13 @@ msgstr ""
 "X-Generator: Weblate 5.16.1-dev\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
-#: data/com.mardojai.ForgeSparks.desktop.in.in:3 src/window.blp:40
+#: data/com.mardojai.ForgeSparks.desktop.in.in:3
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:7 src/window.blp:40
 msgid "Forge Sparks"
 msgstr "ஃபோர்ச் தீப்பொறிகள்"
 
 #: data/com.mardojai.ForgeSparks.desktop.in.in:4
-#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.js:164
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.ts:176
 msgid "Get Git forges notifications"
 msgstr "அறிவிலி ஃபோர்சச் அறிவிப்புகளைப் பெறுங்கள்"
 
@@ -67,7 +68,7 @@ msgstr "பட்டியல் விளையாடுங்கள்"
 msgid "Welcome to Forge Sparks"
 msgstr "ஃபோர்ச் ச்பார்க்சுக்கு வருக"
 
-#: src/window.blp:68 src/widgets/accountsDialog.blp:39
+#: src/window.blp:68 src/widgets/accountsDialog.blp:40
 msgid "Add an account to receive notifications from"
 msgstr "அறிவிப்புகளைப் பெற ஒரு கணக்கைச் சேர்க்கவும்"
 
@@ -79,7 +80,7 @@ msgstr "கணக்கைச் சேர்க்கவும்…"
 msgid "Mark all as Read"
 msgstr "அனைத்தையும் படித்தபடி குறிக்கவும்"
 
-#: src/window.blp:162 src/window.js:229 src/widgets/accountsDialog.blp:5
+#: src/window.blp:162 src/window.ts:301 src/widgets/accountsDialog.blp:5
 msgid "Accounts"
 msgstr "கணக்குகள்"
 
@@ -87,29 +88,27 @@ msgstr "கணக்குகள்"
 msgid "No Notifications to Show"
 msgstr "காட்ட அறிவிப்புகள் எதுவும் இல்லை"
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on background."
 msgstr "பின்னணியில் ஃபோர்ச் தீப்பொறிகளை இயக்க அனுமதிக்கவும்."
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on startup."
 msgstr "தொடக்கத்தில் ஃபோர்ச் தீப்பொறிகளை இயக்க அனுமதிக்கவும்."
 
 #. *
 #. * Set background status message
-#. *
-#. * @param {String} message
 #.
-#: src/util.js:82
+#: src/util.ts:84
 msgid "Monitoring new notifications"
 msgstr "புதிய அறிவிப்புகளை கண்காணித்தல்"
 
-#: src/util.js:105 src/util.js:146
+#: src/util.ts:104 src/util.ts:143
 msgid "now"
 msgstr "இப்போது"
 
 #. Translators: relative date
-#: src/util.js:110
+#: src/util.ts:108
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -117,7 +116,7 @@ msgstr[0] "%d மணித்துளி முன்பு"
 msgstr[1] "%d நிமிடங்களுக்கு முன்பு"
 
 #. Translators: relative date
-#: src/util.js:117
+#: src/util.ts:115
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -125,7 +124,7 @@ msgstr[0] "%d மணி நேரத்திற்கு முன்பு"
 msgstr[1] "%d மணிநேரங்களுக்கு முன்பு"
 
 #. Translators: relative date
-#: src/util.js:124
+#: src/util.ts:122
 #, javascript-format
 msgid "yesterday"
 msgid_plural "%d days ago"
@@ -133,7 +132,7 @@ msgstr[0] "நேற்று"
 msgstr[1] "%d சில நாட்களுக்கு முன்பு"
 
 #. Translators: relative date
-#: src/util.js:131
+#: src/util.ts:129
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -141,46 +140,67 @@ msgstr[0] "%d வாரத்திற்கு முன்பு"
 msgstr[1] "%d வாரங்களுக்கு முன்பு"
 
 #. Translators: relative date, %s is date formatted as "May 01, 2022"
-#: src/util.js:137 src/util.js:141
+#: src/util.ts:135 src/util.ts:138
 #, javascript-format
 msgid "on %s"
 msgstr "%s"
 
-#: src/window.js:215
+#. Display error
+#: src/window.ts:288
 #, javascript-format
 msgid "Account %s authentication failed!"
 msgstr "கணக்கு %s ஏற்பு தோல்வியடைந்தது!"
 
-#: src/window.js:217
+#: src/window.ts:289
 msgid "The token may have been revoked or expired."
 msgstr "கிள்ளாக்கு ரத்து செய்யப்பட்டிருக்கலாம் அல்லது காலாவதியானது."
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:162
+#: src/application.ts:174
 msgid "translator-credits"
 msgstr "மொழிபெயர்ப்பாளர்-வரவு"
 
-#: src/gtk/help-overlay.blp:11
+#: src/shortcuts-dialog.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "பொது"
 
-#: src/gtk/help-overlay.blp:15
+#: src/shortcuts-dialog.blp:10
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Open menu"
+msgid "Open Menu"
 msgstr "திறந்த பட்டியல்"
 
-#: src/gtk/help-overlay.blp:20
+#: src/shortcuts-dialog.blp:15
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
+msgid "Reload Notifications"
+msgstr "காட்ட அறிவிப்புகள் எதுவும் இல்லை"
+
+#: src/shortcuts-dialog.blp:20
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Preferences"
+msgstr "_ முனைகள்"
+
+#: src/shortcuts-dialog.blp:25
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Accounts"
+msgstr "கணக்குகள்"
+
+#: src/shortcuts-dialog.blp:30
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
-#: src/gtk/help-overlay.blp:25
+#: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "வெளியேறு"
 
-#: src/forges/github.js:32
+#: src/forges/github.ts:47
 #, javascript-format
 msgid ""
 "You can generate a new personal access token from <a href=\"%s\">GitHub "
@@ -191,8 +211,7 @@ msgstr ""
 "அணுகல் கிள்ளாக்கை நீங்கள் உருவாக்கலாம். மேலும் தகவலுக்கு, \"<a href=\"%s\">தனிப்பட்ட "
 "அணுகல் கிள்ளாக்கை உருவாக்குதல் </a>\" ஐப் பார்க்கவும்."
 
-#. GitHub access token help
-#: src/forges/github.js:37
+#: src/forges/github.ts:54
 msgid ""
 "Forge Sparks requires a <b>classic</b> access token (for general use) with "
 "the <i>notifications</i> and <i>read:user</i> scopes granted."
@@ -200,8 +219,7 @@ msgstr ""
 "ஃபோர்ச் ச்பார்க்சுக்கு <b> கிளாசிக் </b> <i> அறிவிப்புகள் </i> மற்றும் <i> படிக்க: பயனர் "
 "</i> ச்கோப்புகள் வழங்கப்பட்ட ஒரு அணுகல் கிள்ளாக்கு தேவை."
 
-#. GitHub access token help
-#: src/forges/github.js:40
+#: src/forges/github.ts:59
 msgid ""
 "If you’re working with private repositories, you’ll also need to grant the "
 "full <i>repo</i> scope."
@@ -209,8 +227,7 @@ msgstr ""
 "நீங்கள் தனியார் களஞ்சியங்களுடன் பணிபுரிகிறீர்கள் என்றால், நீங்கள் முழு <i> ரெப்போ </i> "
 "நோக்கத்தையும் வழங்க வேண்டும்."
 
-#. Gitea access token help
-#: src/forges/gitea.js:31
+#: src/forges/gitea.ts:31 src/forges/forgejo.ts:28
 msgid ""
 "To generate a new access token from your instance, go to Settings → "
 "Applications and generate a new token."
@@ -218,8 +235,7 @@ msgstr ""
 "உங்கள் நிகழ்விலிருந்து புதிய அணுகல் கிள்ளாக்கை உருவாக்க, அமைப்புகள் → பயன்பாடுகளுக்குச் "
 "சென்று புதிய கிள்ளாக்கை உருவாக்கவும்."
 
-#. Gitea access token help
-#: src/forges/gitea.js:34
+#: src/forges/gitea.ts:36
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i> and "
 "<i>read:user</i> scopes granted."
@@ -227,8 +243,16 @@ msgstr ""
 "ஃபோர்ச் ச்பார்க்சுக்கு <i> படிக்க: வெளியீடு </i>, <i> எழுது: அறிவிப்பு </i> மற்றும் <i> "
 "படிக்க: பயனர் </i> ச்கோப்புகள் வழங்கப்பட்டன."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:24
+#: src/forges/forgejo.ts:33
+#, fuzzy
+msgid ""
+"Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
+"<i>read:user</i> and <i>read:repository</i> scopes granted."
+msgstr ""
+"ஃபோர்ச் ச்பார்க்சுக்கு <i> படிக்க: வெளியீடு </i>, <i> எழுது: அறிவிப்பு </i> மற்றும் <i> "
+"படிக்க: பயனர் </i> ச்கோப்புகள் வழங்கப்பட்டன."
+
+#: src/forges/gitlab.ts:26
 msgid ""
 "To generate a new access token from your instance, go to Preferences → "
 "Access Tokens and generate a new token."
@@ -236,8 +260,7 @@ msgstr ""
 "உங்கள் நிகழ்விலிருந்து புதிய அணுகல் கிள்ளாக்கை உருவாக்க, விருப்பத்தேர்வுகள் → டோக்கன்களை "
 "அணுகவும், புதிய கிள்ளாக்கை உருவாக்கவும்."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:27
+#: src/forges/gitlab.ts:31
 msgid ""
 "Forge Sparks needs <i>read_api</i> scope to read notifications or full "
 "<i>api</i> scope to also mark todos as done."
@@ -245,11 +268,11 @@ msgstr ""
 "ஃபோர்ச் ச்பார்க்சுக்கு அறிவிப்புகளைப் படிக்க <i>read_api</i> அனுகல் தேவை அல்லது "
 "செய்யவேண்டியதாக முடிந்ததாகக் குறிக்க முழு <i>api</i> அனுகல் தேவை."
 
-#: src/model/notification.js:75
+#: src/model/notification.ts:101
 msgid "Mark as Read"
 msgstr "படித்தபடி குறி"
 
-#: src/model/notification.js:82
+#: src/model/notification.ts:104
 msgid "Show Forge Sparks"
 msgstr "ஃபோர்ச் ச்பார்க்சைக் காட்டு"
 
@@ -257,55 +280,55 @@ msgstr "ஃபோர்ச் ச்பார்க்சைக் காட்�
 msgid "Add Account"
 msgstr "கணக்கைச் சேர்க்கவும்"
 
-#: src/widgets/accountDialog.blp:20
+#: src/widgets/accountDialog.blp:21
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
-#: src/widgets/accountDialog.blp:27
+#: src/widgets/accountDialog.blp:28
 msgid "Add"
 msgstr "கூட்டு"
 
-#: src/widgets/accountDialog.blp:45
+#: src/widgets/accountDialog.blp:46
 msgid "Forge"
 msgstr "ஃபார்ச்"
 
-#: src/widgets/accountDialog.blp:52
+#: src/widgets/accountDialog.blp:53
 msgid "Instance URL"
 msgstr "நிகழ்வு முகவரி"
 
-#: src/widgets/accountDialog.blp:60
+#: src/widgets/accountDialog.blp:61
 msgid "Access Token"
 msgstr "அணுகல் கிள்ளாக்கு"
 
-#: src/widgets/accountDialog.blp:77
+#: src/widgets/accountDialog.blp:78
 msgid "Remove Account"
 msgstr "கணக்கை அகற்று"
 
-#: src/widgets/accountDialog.js:74
+#: src/widgets/accountDialog.ts:100
 msgid "Edit Account"
 msgstr "கணக்கைத் திருத்தவும்"
 
-#: src/widgets/accountDialog.js:75
+#: src/widgets/accountDialog.ts:101
 msgid "Save"
 msgstr "சேமி"
 
-#: src/widgets/accountDialog.js:232 src/widgets/accountDialog.js:249
+#: src/widgets/accountDialog.ts:250 src/widgets/accountDialog.ts:267
 msgid "Invalid instance url."
 msgstr "தவறான நிகழ்வு முகவரி."
 
-#: src/widgets/accountDialog.js:268
+#: src/widgets/accountDialog.ts:285
 msgid "Couldn’t authenticate the account"
 msgstr "கணக்கை அங்கீகரிக்க முடியவில்லை"
 
-#: src/widgets/accountDialog.js:270
+#: src/widgets/accountDialog.ts:287
 msgid "The access token doesn’t have the needed scopes"
 msgstr "அணுகல் டோக்கனில் தேவையான நோக்கங்கள் இல்லை"
 
-#: src/widgets/accountDialog.js:272
+#: src/widgets/accountDialog.ts:289
 msgid "Unexpected error when creating the account"
 msgstr "கணக்கை உருவாக்கும் போது எதிர்பாராத பிழை"
 
-#: src/widgets/accountDialog.js:396
+#: src/widgets/accountDialog.ts:404
 msgid "Unexpected error removing the account"
 msgstr "கணக்கை அகற்றுவதில் எதிர்பாராத பிழை"
 
@@ -321,25 +344,29 @@ msgstr "தொடக்கத்தில் இயக்கவும்"
 msgid "Start Hidden"
 msgstr "மறைக்கத் தொடங்குங்கள்"
 
-#: src/widgets/preferences.js:66
+#: src/widgets/preferences.ts:68
 msgid "The request failed."
 msgstr "கோரிக்கை தோல்வியடைந்தது."
 
-#: src/widgets/preferences.js:97 src/widgets/preferences.js:128
+#: src/widgets/preferences.ts:100 src/widgets/preferences.ts:132
 msgid "The autostart request failed."
 msgstr "ஆட்டோச்டார்ட் கோரிக்கை தோல்வியடைந்தது."
 
-#: src/widgets/accountsDialog.blp:18
+#: src/widgets/accountsDialog.blp:19
 msgid "Add…"
 msgstr "சேர்க்கவும்…"
 
-#: src/widgets/accountsDialog.blp:38
+#: src/widgets/accountsDialog.blp:39
 msgid "No Accounts"
 msgstr "கணக்குகள் இல்லை"
 
-#: src/widgets/accountsDialog.js:70
+#: src/widgets/accountsDialog.ts:69
 msgid "Account authentication failed!"
 msgstr "கணக்கு ஏற்பு தோல்வியடைந்தது!"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Keyboard shortcuts"
+#~ msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
 #~ msgid "Forge Sparks requires the <i>api</i> scopes granted."
 #~ msgstr "ஃபோர்ச் ச்பார்க்சுக்கு <i> பநிஇ </i> ச்கோப்புகள் தேவை."

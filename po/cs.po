@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-14 19:58-0500\n"
+"POT-Creation-Date: 2026-12-20 17:51-0500\n"
 "PO-Revision-Date: 2025-11-06 20:51+0000\n"
 "Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
-"Language-Team: Czech <https://hosted.weblate.org/projects/forge-sparks/"
-"forge-sparks/cs/>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/forge-sparks/forge-"
+"sparks/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,12 +20,13 @@ msgstr ""
 "X-Generator: Weblate 5.15-dev\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
-#: data/com.mardojai.ForgeSparks.desktop.in.in:3 src/window.blp:40
+#: data/com.mardojai.ForgeSparks.desktop.in.in:3
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:7 src/window.blp:40
 msgid "Forge Sparks"
 msgstr "Forge Sparks"
 
 #: data/com.mardojai.ForgeSparks.desktop.in.in:4
-#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.js:164
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.ts:176
 msgid "Get Git forges notifications"
 msgstr "Dostávejte notifikace z Git forge systémů"
 
@@ -67,7 +68,7 @@ msgstr "Hlavní nabídka"
 msgid "Welcome to Forge Sparks"
 msgstr "Vítejte ve Forge Sparks"
 
-#: src/window.blp:68 src/widgets/accountsDialog.blp:39
+#: src/window.blp:68 src/widgets/accountsDialog.blp:40
 msgid "Add an account to receive notifications from"
 msgstr "Přidejte účet ze kterého přijímat notifikace"
 
@@ -79,7 +80,7 @@ msgstr "Přidat účet…"
 msgid "Mark all as Read"
 msgstr "Označit vše jako přečtené"
 
-#: src/window.blp:162 src/window.js:229 src/widgets/accountsDialog.blp:5
+#: src/window.blp:162 src/window.ts:301 src/widgets/accountsDialog.blp:5
 msgid "Accounts"
 msgstr "Účty"
 
@@ -87,29 +88,27 @@ msgstr "Účty"
 msgid "No Notifications to Show"
 msgstr "Žádné notifikace k zobrazení"
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on background."
 msgstr "Umožnit běh Forge Sparks na pozadí."
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on startup."
 msgstr "Umožnit automatické spouštění Forge Sparks po přihlášení do systému."
 
 #. *
 #. * Set background status message
-#. *
-#. * @param {String} message
 #.
-#: src/util.js:82
+#: src/util.ts:84
 msgid "Monitoring new notifications"
 msgstr "Monitorují se nové notifikace"
 
-#: src/util.js:105 src/util.js:146
+#: src/util.ts:104 src/util.ts:143
 msgid "now"
 msgstr "nyní"
 
 #. Translators: relative date
-#: src/util.js:110
+#: src/util.ts:108
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -118,7 +117,7 @@ msgstr[1] "před %d minutami"
 msgstr[2] "před %d minutami"
 
 #. Translators: relative date
-#: src/util.js:117
+#: src/util.ts:115
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -127,7 +126,7 @@ msgstr[1] "před %d hodinami"
 msgstr[2] "před %d hodinami"
 
 #. Translators: relative date
-#: src/util.js:124
+#: src/util.ts:122
 #, javascript-format
 msgid "yesterday"
 msgid_plural "%d days ago"
@@ -136,7 +135,7 @@ msgstr[1] "před %d dny"
 msgstr[2] "před %d dny"
 
 #. Translators: relative date
-#: src/util.js:131
+#: src/util.ts:129
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -145,46 +144,67 @@ msgstr[1] "před %d týdny"
 msgstr[2] "před %d týdny"
 
 #. Translators: relative date, %s is date formatted as "May 01, 2022"
-#: src/util.js:137 src/util.js:141
+#: src/util.ts:135 src/util.ts:138
 #, javascript-format
 msgid "on %s"
 msgstr "%s"
 
-#: src/window.js:215
+#. Display error
+#: src/window.ts:288
 #, javascript-format
 msgid "Account %s authentication failed!"
 msgstr "Přihlášení k účtu %s se nezdařilo!"
 
-#: src/window.js:217
+#: src/window.ts:289
 msgid "The token may have been revoked or expired."
 msgstr "Je možné, že platnost tokenu byla odvolána nebo skončila."
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:162
+#: src/application.ts:174
 msgid "translator-credits"
 msgstr "Pavel Borecki"
 
-#: src/gtk/help-overlay.blp:11
+#: src/shortcuts-dialog.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Obecné"
 
-#: src/gtk/help-overlay.blp:15
+#: src/shortcuts-dialog.blp:10
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Open menu"
+msgid "Open Menu"
 msgstr "Otevřít nabídku"
 
-#: src/gtk/help-overlay.blp:20
+#: src/shortcuts-dialog.blp:15
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
-msgstr "Klávesové zkratky"
+msgid "Reload Notifications"
+msgstr "Žádné notifikace k zobrazení"
 
-#: src/gtk/help-overlay.blp:25
+#: src/shortcuts-dialog.blp:20
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Preferences"
+msgstr "_Předvolby"
+
+#: src/shortcuts-dialog.blp:25
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Accounts"
+msgstr "Účty"
+
+#: src/shortcuts-dialog.blp:30
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
+msgstr "_Klávesové zkratky"
+
+#: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Ukončit"
 
-#: src/forges/github.js:32
+#: src/forges/github.ts:47
 #, javascript-format
 msgid ""
 "You can generate a new personal access token from <a href=\"%s\">GitHub "
@@ -195,8 +215,7 @@ msgstr ""
 "vývojáře na GitHub</a>. Podrobnosti viz „<a href=\"%s\">Vytvoření osobního "
 "přístupového tokenu</a>“."
 
-#. GitHub access token help
-#: src/forges/github.js:37
+#: src/forges/github.ts:54
 msgid ""
 "Forge Sparks requires a <b>classic</b> access token (for general use) with "
 "the <i>notifications</i> and <i>read:user</i> scopes granted."
@@ -204,8 +223,7 @@ msgstr ""
 "Forge Sparks vyžaduje <b>klasický</b> přístupový token (pro obecné použití), "
 "kterému byly uděleny rozsahy <i>notifikace</i> a <i>read:user</i>."
 
-#. GitHub access token help
-#: src/forges/github.js:40
+#: src/forges/github.ts:59
 msgid ""
 "If you’re working with private repositories, you’ll also need to grant the "
 "full <i>repo</i> scope."
@@ -213,8 +231,7 @@ msgstr ""
 "Pokud pracujete s neveřejnými repozitáři, je také třeba udělit plný rozsah "
 "<i>repo</i>."
 
-#. Gitea access token help
-#: src/forges/gitea.js:31
+#: src/forges/gitea.ts:31 src/forges/forgejo.ts:28
 msgid ""
 "To generate a new access token from your instance, go to Settings → "
 "Applications and generate a new token."
@@ -222,8 +239,7 @@ msgstr ""
 "Pokud ze své instance chcete vytvořit nový přístupový token, jděte do "
 "Nastavení → Aplikace a vytvořte ho."
 
-#. Gitea access token help
-#: src/forges/gitea.js:34
+#: src/forges/gitea.ts:36
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i> and "
 "<i>read:user</i> scopes granted."
@@ -231,8 +247,16 @@ msgstr ""
 "Forge Sparks vyžaduje udělení rozsahů <i>read:issue</i>, "
 "<i>write:notification</i> a <i>read:user</i>."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:24
+#: src/forges/forgejo.ts:33
+#, fuzzy
+msgid ""
+"Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
+"<i>read:user</i> and <i>read:repository</i> scopes granted."
+msgstr ""
+"Forge Sparks vyžaduje udělení rozsahů <i>read:issue</i>, "
+"<i>write:notification</i> a <i>read:user</i>."
+
+#: src/forges/gitlab.ts:26
 msgid ""
 "To generate a new access token from your instance, go to Preferences → "
 "Access Tokens and generate a new token."
@@ -240,8 +264,7 @@ msgstr ""
 "Pokud ze své instance chcete vytvořit nový přístupový token, jděte do "
 "Předvolby → Přístupové tokeny a vytvořte ho."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:27
+#: src/forges/gitlab.ts:31
 msgid ""
 "Forge Sparks needs <i>read_api</i> scope to read notifications or full "
 "<i>api</i> scope to also mark todos as done."
@@ -249,11 +272,11 @@ msgstr ""
 "Forge Sparks potřebuje pro čtení notifikací rozsah <i>read_api</i>, případně "
 "úplný rozsah <i>api</i>, aby bylo možné také označovat úkoly za dokončené."
 
-#: src/model/notification.js:75
+#: src/model/notification.ts:101
 msgid "Mark as Read"
 msgstr "Označit jako přečtené"
 
-#: src/model/notification.js:82
+#: src/model/notification.ts:104
 msgid "Show Forge Sparks"
 msgstr "Zobrazit Forge Sparks"
 
@@ -261,55 +284,55 @@ msgstr "Zobrazit Forge Sparks"
 msgid "Add Account"
 msgstr "Přidat účet"
 
-#: src/widgets/accountDialog.blp:20
+#: src/widgets/accountDialog.blp:21
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/widgets/accountDialog.blp:27
+#: src/widgets/accountDialog.blp:28
 msgid "Add"
 msgstr "Přidat"
 
-#: src/widgets/accountDialog.blp:45
+#: src/widgets/accountDialog.blp:46
 msgid "Forge"
 msgstr "Forge"
 
-#: src/widgets/accountDialog.blp:52
+#: src/widgets/accountDialog.blp:53
 msgid "Instance URL"
 msgstr "URL instance"
 
-#: src/widgets/accountDialog.blp:60
+#: src/widgets/accountDialog.blp:61
 msgid "Access Token"
 msgstr "Přístupový token"
 
-#: src/widgets/accountDialog.blp:77
+#: src/widgets/accountDialog.blp:78
 msgid "Remove Account"
 msgstr "Odebrat účet"
 
-#: src/widgets/accountDialog.js:74
+#: src/widgets/accountDialog.ts:100
 msgid "Edit Account"
 msgstr "Upravit účet"
 
-#: src/widgets/accountDialog.js:75
+#: src/widgets/accountDialog.ts:101
 msgid "Save"
 msgstr "Uložit"
 
-#: src/widgets/accountDialog.js:232 src/widgets/accountDialog.js:249
+#: src/widgets/accountDialog.ts:250 src/widgets/accountDialog.ts:267
 msgid "Invalid instance url."
 msgstr "Neplatná url instance."
 
-#: src/widgets/accountDialog.js:268
+#: src/widgets/accountDialog.ts:285
 msgid "Couldn’t authenticate the account"
 msgstr "Nebylo možné ověřit se účtem"
 
-#: src/widgets/accountDialog.js:270
+#: src/widgets/accountDialog.ts:287
 msgid "The access token doesn’t have the needed scopes"
 msgstr "Přístupový token nemá potřebné rozsahy"
 
-#: src/widgets/accountDialog.js:272
+#: src/widgets/accountDialog.ts:289
 msgid "Unexpected error when creating the account"
 msgstr "Neočekávaná chyba při vytváření účtu"
 
-#: src/widgets/accountDialog.js:396
+#: src/widgets/accountDialog.ts:404
 msgid "Unexpected error removing the account"
 msgstr "Neočekávaná chyba při odebírání účtu"
 
@@ -325,22 +348,26 @@ msgstr "Spouštět při startu"
 msgid "Start Hidden"
 msgstr "Spouštět skryté"
 
-#: src/widgets/preferences.js:66
+#: src/widgets/preferences.ts:68
 msgid "The request failed."
 msgstr "Požadavek se nezdařil."
 
-#: src/widgets/preferences.js:97 src/widgets/preferences.js:128
+#: src/widgets/preferences.ts:100 src/widgets/preferences.ts:132
 msgid "The autostart request failed."
 msgstr "Požadavek na automatické spouštění se nezdařil."
 
-#: src/widgets/accountsDialog.blp:18
+#: src/widgets/accountsDialog.blp:19
 msgid "Add…"
 msgstr "Přidat…"
 
-#: src/widgets/accountsDialog.blp:38
+#: src/widgets/accountsDialog.blp:39
 msgid "No Accounts"
 msgstr "Žádné účty"
 
-#: src/widgets/accountsDialog.js:70
+#: src/widgets/accountsDialog.ts:69
 msgid "Account authentication failed!"
 msgstr "Ověření účtem se nezdařilo!"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Keyboard shortcuts"
+#~ msgstr "Klávesové zkratky"

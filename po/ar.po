@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-14 19:58-0500\n"
+"POT-Creation-Date: 2026-12-20 17:51-0500\n"
 "PO-Revision-Date: 2025-07-28 10:02+0000\n"
 "Last-Translator: Ahmed Najmawi <iramosu@protonmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/forge-sparks/"
@@ -21,20 +21,21 @@ msgstr ""
 "X-Generator: Weblate 5.13-dev\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
-#: data/com.mardojai.ForgeSparks.desktop.in.in:3 src/window.blp:40
+#: data/com.mardojai.ForgeSparks.desktop.in.in:3
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:7 src/window.blp:40
 msgid "Forge Sparks"
 msgstr "فورج سباركس"
 
 #: data/com.mardojai.ForgeSparks.desktop.in.in:4
-#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.js:164
+#: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:8 src/application.ts:176
 msgid "Get Git forges notifications"
 msgstr "احصل على إشعارات منصات جِت"
 
 #: data/com.mardojai.ForgeSparks.desktop.in.in:12
 msgid "git;github;notifications;"
 msgstr ""
-"جت;جيت;غت;غيت;جتهب;جيتهب;غتهب;غيتهب;جتهاب;جيتهاب;غتهاب;غيتهاب;جت هب;جيت هب;"
-"غت هب;غيت هب;جت هاب;جيت هاب;غت هاب;غيت "
+"جت;جيت;غت;غيت;جتهب;جيتهب;غتهب;غيتهب;جتهاب;جيتهاب;غتهاب;غيتهاب;جت هب;جيت "
+"هب;غت هب;غيت هب;جت هاب;جيت هاب;غت هاب;غيت "
 "هاب;التنبيهات;الإشعارات;git;github;notifications;Forge Sparks;"
 
 #: data/com.mardojai.ForgeSparks.metainfo.xml.in.in:27
@@ -69,7 +70,7 @@ msgstr "القائمة الرئيسة"
 msgid "Welcome to Forge Sparks"
 msgstr "أهلًا بك في «فورج سباركس»"
 
-#: src/window.blp:68 src/widgets/accountsDialog.blp:39
+#: src/window.blp:68 src/widgets/accountsDialog.blp:40
 msgid "Add an account to receive notifications from"
 msgstr "أضِف حسابًا لتستلم التنبيهات منه"
 
@@ -81,7 +82,7 @@ msgstr "أضِف حسابًا…"
 msgid "Mark all as Read"
 msgstr "علِّم الكل كمقروء"
 
-#: src/window.blp:162 src/window.js:229 src/widgets/accountsDialog.blp:5
+#: src/window.blp:162 src/window.ts:301 src/widgets/accountsDialog.blp:5
 msgid "Accounts"
 msgstr "الحسابات"
 
@@ -89,29 +90,27 @@ msgstr "الحسابات"
 msgid "No Notifications to Show"
 msgstr "لا توجد تنبيهات لعرضها"
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on background."
 msgstr "اسمح بتشغيل «فورج سباركس» في الخلفية."
 
-#: src/util.js:58
+#: src/util.ts:62
 msgid "Allow running Forge Sparks on startup."
 msgstr "اسمح بتشغيل «فورج سباركس» عند بدء التشغيل."
 
 #. *
 #. * Set background status message
-#. *
-#. * @param {String} message
 #.
-#: src/util.js:82
+#: src/util.ts:84
 msgid "Monitoring new notifications"
 msgstr "تُراقَب التنبيهات الجديدة"
 
-#: src/util.js:105 src/util.js:146
+#: src/util.ts:104 src/util.ts:143
 msgid "now"
 msgstr "الآن"
 
 #. Translators: relative date
-#: src/util.js:110
+#: src/util.ts:108
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -123,7 +122,7 @@ msgstr[4] "منذ %d دقيقة"
 msgstr[5] "منذ %d دقيقة"
 
 #. Translators: relative date
-#: src/util.js:117
+#: src/util.ts:115
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -135,7 +134,7 @@ msgstr[4] "منذ %d ساعة"
 msgstr[5] "منذ %d ساعة"
 
 #. Translators: relative date
-#: src/util.js:124
+#: src/util.ts:122
 #, javascript-format
 msgid "yesterday"
 msgid_plural "%d days ago"
@@ -147,7 +146,7 @@ msgstr[4] "منذ %d يومًا"
 msgstr[5] "منذ %d يوم"
 
 #. Translators: relative date
-#: src/util.js:131
+#: src/util.ts:129
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -159,46 +158,67 @@ msgstr[4] "منذ %d أسبوعًا"
 msgstr[5] "منذ %d أسبوع"
 
 #. Translators: relative date, %s is date formatted as "May 01, 2022"
-#: src/util.js:137 src/util.js:141
+#: src/util.ts:135 src/util.ts:138
 #, javascript-format
 msgid "on %s"
 msgstr "في %s"
 
-#: src/window.js:215
+#. Display error
+#: src/window.ts:288
 #, javascript-format
 msgid "Account %s authentication failed!"
 msgstr "تعذَّرت مصادقة الحساب %s!"
 
-#: src/window.js:217
+#: src/window.ts:289
 msgid "The token may have been revoked or expired."
 msgstr "قد يكون الرمز ملغيًا أو انتهت صلاحيته."
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.js:162
+#: src/application.ts:174
 msgid "translator-credits"
 msgstr "أحمد النجماوي <iramosu@protonmail.com>"
 
-#: src/gtk/help-overlay.blp:11
+#: src/shortcuts-dialog.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "عام"
 
-#: src/gtk/help-overlay.blp:15
+#: src/shortcuts-dialog.blp:10
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Open menu"
+msgid "Open Menu"
 msgstr "افتح القائمة"
 
-#: src/gtk/help-overlay.blp:20
+#: src/shortcuts-dialog.blp:15
+#, fuzzy
 msgctxt "shortcut window"
-msgid "Keyboard shortcuts"
-msgstr "اختصارات لوحة المفاتيح"
+msgid "Reload Notifications"
+msgstr "لا توجد تنبيهات لعرضها"
 
-#: src/gtk/help-overlay.blp:25
+#: src/shortcuts-dialog.blp:20
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Preferences"
+msgstr "ال_تفضيلات"
+
+#: src/shortcuts-dialog.blp:25
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Accounts"
+msgstr "الحسابات"
+
+#: src/shortcuts-dialog.blp:30
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
+msgstr "ا_ختصارات لوحة المفاتيح"
+
+#: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "اخرُج"
 
-#: src/forges/github.js:32
+#: src/forges/github.ts:47
 #, javascript-format
 msgid ""
 "You can generate a new personal access token from <a href=\"%s\">GitHub "
@@ -208,8 +228,7 @@ msgstr ""
 "يمكنك إنشاء رمز وصول شخصي جديد من <a href=\"%s\">إعدادات مطوري جِت‌هاب</a>. "
 "للمزيد من المعلومات، راجع «<a href=\"%s\">إنشاء رمز وصول شخصي</a>»."
 
-#. GitHub access token help
-#: src/forges/github.js:37
+#: src/forges/github.ts:54
 msgid ""
 "Forge Sparks requires a <b>classic</b> access token (for general use) with "
 "the <i>notifications</i> and <i>read:user</i> scopes granted."
@@ -217,16 +236,14 @@ msgstr ""
 "يتطلب «فورج سباركس» رمز وصول <b>تقليديًا</b> (للاستخدام العام) مع منح نطاقَي "
 "<i>notifications</i> و<i>read:user</i>."
 
-#. GitHub access token help
-#: src/forges/github.js:40
+#: src/forges/github.ts:59
 msgid ""
 "If you’re working with private repositories, you’ll also need to grant the "
 "full <i>repo</i> scope."
 msgstr ""
 "إذا كنت تعمل على مستودعات خاصة، فستحتاج أيضًا إلى منح نطاق <i>repo</i> الكامل."
 
-#. Gitea access token help
-#: src/forges/gitea.js:31
+#: src/forges/gitea.ts:31 src/forges/forgejo.ts:28
 msgid ""
 "To generate a new access token from your instance, go to Settings → "
 "Applications and generate a new token."
@@ -234,8 +251,7 @@ msgstr ""
 "لإنشاء رمز وصول جديد من نسختك، اذهب إلى الإعدادات ← التطبيقات ثم أنشئ رمزًا "
 "جديدًا."
 
-#. Gitea access token help
-#: src/forges/gitea.js:34
+#: src/forges/gitea.ts:36
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i> and "
 "<i>read:user</i> scopes granted."
@@ -243,8 +259,16 @@ msgstr ""
 "يتطلب فورج سباركس منح نطاقات <i>read:issue</i>، و<i>write:notification</i>، "
 "و<i>read:user</i>."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:24
+#: src/forges/forgejo.ts:33
+#, fuzzy
+msgid ""
+"Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
+"<i>read:user</i> and <i>read:repository</i> scopes granted."
+msgstr ""
+"يتطلب فورج سباركس منح نطاقات <i>read:issue</i>، و<i>write:notification</i>، "
+"و<i>read:user</i>."
+
+#: src/forges/gitlab.ts:26
 msgid ""
 "To generate a new access token from your instance, go to Preferences → "
 "Access Tokens and generate a new token."
@@ -252,8 +276,7 @@ msgstr ""
 "لإنشاء رمز وصول جديد من نسختك، اذهب إلى التفضيلات ← رموز الوصول ثم أنشئ رمزًا "
 "جديدًا."
 
-#. GitLab access token help
-#: src/forges/gitlab.js:27
+#: src/forges/gitlab.ts:31
 msgid ""
 "Forge Sparks needs <i>read_api</i> scope to read notifications or full "
 "<i>api</i> scope to also mark todos as done."
@@ -261,11 +284,11 @@ msgstr ""
 "يحتاج فورج سباركس إلى نطاق <i>read_api</i> لقراءة التنبيهات أو نطاق <i>api</"
 "i> الكامل ليعلِّم المهام كمُنجزة أيضًا."
 
-#: src/model/notification.js:75
+#: src/model/notification.ts:101
 msgid "Mark as Read"
 msgstr "علِّم كمقروء"
 
-#: src/model/notification.js:82
+#: src/model/notification.ts:104
 msgid "Show Forge Sparks"
 msgstr "أظهِر «فورج سباركس»"
 
@@ -273,55 +296,55 @@ msgstr "أظهِر «فورج سباركس»"
 msgid "Add Account"
 msgstr "أضِف حسابًا"
 
-#: src/widgets/accountDialog.blp:20
+#: src/widgets/accountDialog.blp:21
 msgid "Cancel"
 msgstr "ألغِ"
 
-#: src/widgets/accountDialog.blp:27
+#: src/widgets/accountDialog.blp:28
 msgid "Add"
 msgstr "أضِف"
 
-#: src/widgets/accountDialog.blp:45
+#: src/widgets/accountDialog.blp:46
 msgid "Forge"
 msgstr "المنصة"
 
-#: src/widgets/accountDialog.blp:52
+#: src/widgets/accountDialog.blp:53
 msgid "Instance URL"
 msgstr "مسار المثيل"
 
-#: src/widgets/accountDialog.blp:60
+#: src/widgets/accountDialog.blp:61
 msgid "Access Token"
 msgstr "رمز الوصول"
 
-#: src/widgets/accountDialog.blp:77
+#: src/widgets/accountDialog.blp:78
 msgid "Remove Account"
 msgstr "أزِل الحساب"
 
-#: src/widgets/accountDialog.js:74
+#: src/widgets/accountDialog.ts:100
 msgid "Edit Account"
 msgstr "حرِّر الحساب"
 
-#: src/widgets/accountDialog.js:75
+#: src/widgets/accountDialog.ts:101
 msgid "Save"
 msgstr "احفظ"
 
-#: src/widgets/accountDialog.js:232 src/widgets/accountDialog.js:249
+#: src/widgets/accountDialog.ts:250 src/widgets/accountDialog.ts:267
 msgid "Invalid instance url."
 msgstr "مسار المثيل غير صالح."
 
-#: src/widgets/accountDialog.js:268
+#: src/widgets/accountDialog.ts:285
 msgid "Couldn’t authenticate the account"
 msgstr "تعذَّر توثيق الحساب"
 
-#: src/widgets/accountDialog.js:270
+#: src/widgets/accountDialog.ts:287
 msgid "The access token doesn’t have the needed scopes"
 msgstr "لا يملك رمز الوصول النطاقات المطلوبة"
 
-#: src/widgets/accountDialog.js:272
+#: src/widgets/accountDialog.ts:289
 msgid "Unexpected error when creating the account"
 msgstr "حدث خطأ غير متوقع عند إنشاء الحساب"
 
-#: src/widgets/accountDialog.js:396
+#: src/widgets/accountDialog.ts:404
 msgid "Unexpected error removing the account"
 msgstr "حدث خطأ غير متوقع عند إزالة الحساب"
 
@@ -337,22 +360,26 @@ msgstr "شغِّل عند بدء التشغيل"
 msgid "Start Hidden"
 msgstr "ابدأ مخفيًا"
 
-#: src/widgets/preferences.js:66
+#: src/widgets/preferences.ts:68
 msgid "The request failed."
 msgstr "أخفق الطلب."
 
-#: src/widgets/preferences.js:97 src/widgets/preferences.js:128
+#: src/widgets/preferences.ts:100 src/widgets/preferences.ts:132
 msgid "The autostart request failed."
 msgstr "أخفق طلب التشغيل الآلي."
 
-#: src/widgets/accountsDialog.blp:18
+#: src/widgets/accountsDialog.blp:19
 msgid "Add…"
 msgstr "أضِف…"
 
-#: src/widgets/accountsDialog.blp:38
+#: src/widgets/accountsDialog.blp:39
 msgid "No Accounts"
 msgstr "لا توجد حسابات"
 
-#: src/widgets/accountsDialog.js:70
+#: src/widgets/accountsDialog.ts:69
 msgid "Account authentication failed!"
 msgstr "تعذَّر توثيق الحساب!"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Keyboard shortcuts"
+#~ msgstr "اختصارات لوحة المفاتيح"
