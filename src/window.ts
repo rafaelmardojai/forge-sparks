@@ -51,6 +51,7 @@ export default class Window extends Adw.ApplicationWindow {
      * Notifications that have been notified to the user.
      */
     private notified: Record<string, string>;
+    private notifiedDirty: boolean = false;
 
     /** Store the fetching state */
     private fetching: boolean = false;
@@ -107,6 +108,9 @@ export default class Window extends Adw.ApplicationWindow {
             }
         });
 
+        /* Saved notifications from previous session */
+        this.notified = settings.get_value('notified').deepUnpack<Record<string, string>>();
+
         /* Setup notifications model */
         this.model = new NotificationsModel();
         this.model.connect('items-changed', (model, position, _removed, added) => {
@@ -121,36 +125,27 @@ export default class Window extends Adw.ApplicationWindow {
             // Notify the user about new notifications
             if (added > 0) {
                 const app = this.get_application();
-                const notified: typeof this.notified = {};
 
                 for (let i = position; i < position + added; i++) {
-                    const item = model.get_item(position + i);
+                    const item = model.get_item(i);
 
                     if (!item) continue;
 
-                    // Only send notifications if the window is hidden or not focused
-                    if (!this.visible || !this.is_active) {
-                        /* If notification hasn't been notified before or has changed
-                           since last time, send desktop notification */
-                        if (!(item.id in this.notified) || this.notified[item.id] != item.updatedAt) {
+                    /* If notification hasn't been notified before or has changed
+                       since last time, update its state */
+                    if (!(item.id in this.notified) || this.notified[item.id] != item.updatedAt) {
+                        // Only send notifications if the window is hidden or not focused
+                        if (!this.visible || !this.is_active) {
                             app?.send_notification(`fs-${item.id}`, item.notification);
                         }
+
+                        // Add notification id and timestamp to notified dict
+                        this.notified[item.id] = item.updatedAt;
+                        this.notifiedDirty = true;
                     }
-
-                    // Add notification id and timestamp to notified dict
-                    notified[item.id] = item.updatedAt;
-                }
-
-                if (!this.fetchError) {
-                    this.notified = notified;
-                    // Save notified ids so if the app restarts we don't notify again
-                    settings.set_value('notified', new GLib.Variant('a{ss}', this.notified));
                 }
             }
         });
-
-        /* Saved notifications from previous session */
-        this.notified = settings.get_value('notified').deepUnpack<Record<string, string>>();
 
         /* Bind sorted model to notifications list box */
         this._notificationsList.bind_model(this.model, this.createNotificationRow.bind(this));
@@ -207,6 +202,7 @@ export default class Window extends Adw.ApplicationWindow {
 
         /* If not accounts found, show setup view and return */
         if (!accounts.get_n_items()) {
+            this.reconcileNotified([]);
             this._mainStack.set_visible_child_name('setup');
             /* Re-call this function if the account model changes in the future */
             this.retryHandler = accounts.connect('items-changed', () => {
@@ -214,6 +210,8 @@ export default class Window extends Adw.ApplicationWindow {
             });
             return;
         }
+
+        const fetchedAccounts: string[] = [];
 
         /* Loop accounts model */
         for (var i = 0; i < accounts.get_n_items(); i++) {
@@ -248,7 +246,9 @@ export default class Window extends Adw.ApplicationWindow {
 
             /* Get notifications from forge */
             try {
-                await this.forges.get(account.id)?.getNotifications();
+                const forge = this.forges.get(account.id);
+                await forge?.getNotifications();
+                if (forge) fetchedAccounts.push(account.id);
 
                 /* Reset failed state */
                 if (this.authFailed == account.id) {
@@ -296,6 +296,9 @@ export default class Window extends Adw.ApplicationWindow {
                 }
             }
         }
+
+        /* Reconcile notified ids with successfully fetched accounts */
+        this.reconcileNotified(fetchedAccounts);
 
         /* Show notifications */
         this._mainStack.set_visible_child_name('notifications');
@@ -350,6 +353,13 @@ export default class Window extends Adw.ApplicationWindow {
         if (success) {
             /* Remove it from list model */
             this.model.removeByID(id);
+
+            /* Drop it from notified ids */
+            if (id in this.notified) {
+                delete this.notified[id];
+                this.notifiedDirty = true;
+                this.saveNotified();
+            }
         }
     }
 
@@ -363,7 +373,7 @@ export default class Window extends Adw.ApplicationWindow {
         this._markAsReadIcon.set_visible_child_name('spinner');
 
         /* Mark as read all notifications on all accounts */
-        for (const id in this.forges) {
+        for (const id of this.forges.keys()) {
             try {
                 await this.forges.get(id)?.markAsRead();
             } catch (error) {
@@ -373,6 +383,13 @@ export default class Window extends Adw.ApplicationWindow {
         }
 
         this.model.clear(); /* Clear list model */
+
+        /* Clear notified ids since all notifications were read */
+        for (const id of Object.keys(this.notified)) {
+            delete this.notified[id];
+        }
+        this.notifiedDirty = true;
+        this.saveNotified();
 
         /* Revert ongoing progress status */
         this._markAsRead.sensitive = true;
@@ -431,6 +448,57 @@ export default class Window extends Adw.ApplicationWindow {
     protected onNewAccount() {
         const dialog = new AccountDialog();
         dialog.present(this);
+    }
+
+    /**
+     * Persist notified ids to settings if changed
+     */
+    private saveNotified() {
+        if (!this.notifiedDirty) return;
+
+        // Save notified ids so if the app restarts we don't notify again
+        settings.set_value('notified', new GLib.Variant('a{ss}', this.notified));
+        this.notifiedDirty = false;
+    }
+
+    /**
+     * Remove obsolete entries from the notified ids map
+     *
+     * Deletes entries for accounts no longer configured and notifications no
+     * longer present on successfully fetched accounts.
+     */
+    private reconcileNotified(fetchedAccounts: string[]) {
+        let changed = false;
+
+        /* Drop entries for accounts no longer configured */
+        const configuredAccounts = new Set(accounts.getAccounts());
+        for (const id of Object.keys(this.notified)) {
+            const [accountId] = extractID(id);
+            if (!configuredAccounts.has(accountId)) {
+                delete this.notified[id];
+                changed = true;
+            }
+        }
+
+        /* Collect ids currently present in the notifications model */
+        const currentIDs = new Set<string>();
+        for (let i = 0; i < this.model.get_n_items(); i++) {
+            const notification = this.model.get_item(i);
+            if (notification) currentIDs.add(notification.id);
+        }
+
+        /* Drop notifications no longer present on successfully fetched accounts */
+        const fetched = new Set(fetchedAccounts);
+        for (const id of Object.keys(this.notified)) {
+            const [accountId] = extractID(id);
+            if (fetched.has(accountId) && !currentIDs.has(id)) {
+                delete this.notified[id];
+                changed = true;
+            }
+        }
+
+        if (changed) this.notifiedDirty = true;
+        this.saveNotified();
     }
 
     /**
