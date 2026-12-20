@@ -237,15 +237,15 @@ export default class Window extends Adw.ApplicationWindow {
                             account.displayName,
                         );
 
-                        this.forges.set(account.id, instance);
-                        this.model.addModel(account.id, instance);
-
                         /* Fetch user ID for older accounts (Forge Sparks =< 0.2) */
                         if (account.userId === 0) {
                             const [userId, _username] = await instance.getUser();
                             account.userId = userId; // Update user ID on account
                             instance.userId = userId; // Update user ID on existing forge instance
                         }
+
+                        this.forges.set(account.id, instance);
+                        this.model.addModel(account.id, instance);
                     } catch (error) {
                         /* TODO: Notify the user that this failed */
                         console.error(error);
