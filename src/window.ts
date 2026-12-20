@@ -372,29 +372,54 @@ export default class Window extends Adw.ApplicationWindow {
         this._notificationsList.sensitive = false;
         this._markAsReadIcon.set_visible_child_name('spinner');
 
-        /* Mark as read all notifications on all accounts */
-        for (const id of this.forges.keys()) {
-            try {
-                await this.forges.get(id)?.markAsRead();
-            } catch (error) {
-                /* TODO: Notify the user that this failed */
-                console.error(error);
+        try {
+            const app = this.get_application();
+            const clearedAccounts = new Set<string>();
+
+            /* Mark as read all notifications on all accounts */
+            for (const [accountId, forge] of this.forges) {
+                try {
+                    if (await forge.markAsRead()) {
+                        const notificationIDs: string[] = [];
+                        for (let i = 0; i < forge.notifications.get_n_items(); i++) {
+                            const notification = forge.notifications.get_item(i);
+                            if (notification) notificationIDs.push(notification.id);
+                        }
+
+                        forge.notifications.clear();
+
+                        /* Withdraw desktop notifications */
+                        for (const id of notificationIDs) {
+                            app?.withdraw_notification(`fs-${id}`);
+                        }
+
+                        clearedAccounts.add(accountId);
+                    }
+                } catch (error) {
+                    /* TODO: Notify the user that this failed */
+                    console.error(error);
+                }
             }
+
+            /* Drop notified ids for cleared accounts */
+            let changed = false;
+            for (const id of Object.keys(this.notified)) {
+                const [accountId] = extractID(id);
+                if (clearedAccounts.has(accountId)) {
+                    delete this.notified[id];
+                    changed = true;
+                }
+            }
+            if (changed) {
+                this.notifiedDirty = true;
+                this.saveNotified();
+            }
+        } finally {
+            /* Revert ongoing progress status */
+            this._markAsRead.sensitive = true;
+            this._notificationsList.sensitive = true;
+            this._markAsReadIcon.set_visible_child_name('icon');
         }
-
-        this.model.clear(); /* Clear list model */
-
-        /* Clear notified ids since all notifications were read */
-        for (const id of Object.keys(this.notified)) {
-            delete this.notified[id];
-        }
-        this.notifiedDirty = true;
-        this.saveNotified();
-
-        /* Revert ongoing progress status */
-        this._markAsRead.sensitive = true;
-        this._notificationsList.sensitive = true;
-        this._markAsReadIcon.set_visible_child_name('icon');
     }
 
     /**
