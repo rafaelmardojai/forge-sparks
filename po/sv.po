@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:51-0500\n"
-"PO-Revision-Date: 2026-04-09 18:09+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
+"PO-Revision-Date: 2026-12-22 05:51+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/forge-sparks/"
 "forge-sparks/sv/>\n"
 "Language: sv\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
 #: data/com.mardojai.ForgeSparks.desktop.in.in:3
@@ -167,34 +168,29 @@ msgid "General"
 msgstr "Allmänt"
 
 #: src/shortcuts-dialog.blp:10
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Open Menu"
 msgstr "Öppna meny"
 
 #: src/shortcuts-dialog.blp:15
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Reload Notifications"
-msgstr "Inga Aviseringar"
+msgstr "Ladda om aviseringar"
 
 #: src/shortcuts-dialog.blp:20
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Preferences"
-msgstr "_Inställningar"
+msgstr "Inställningar"
 
 #: src/shortcuts-dialog.blp:25
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Accounts"
 msgstr "Konton"
 
 #: src/shortcuts-dialog.blp:30
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Keyboard Shortcuts"
-msgstr "_Tangentbordsgenvägar"
+msgstr "Tangentbordsgenvägar"
 
 #: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
@@ -242,16 +238,15 @@ msgid ""
 "<i>read:user</i> scopes granted."
 msgstr ""
 "Forge Sparks behöver de <i>read:issue</i>-, <i>write:notification</i>-, och "
-"<i>read:user</i> omfången att beviljades."
+"<i>read:user</i> omfången beviljade."
 
 #: src/forges/forgejo.ts:33
-#, fuzzy
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
 "<i>read:user</i> and <i>read:repository</i> scopes granted."
 msgstr ""
 "Forge Sparks behöver de <i>read:issue</i>-, <i>write:notification</i>-, och "
-"<i>read:user</i> omfången att beviljades."
+"<i>read:user</i> omfången beviljade."
 
 #: src/forges/gitlab.ts:26
 msgid ""
