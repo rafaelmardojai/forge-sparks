@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: com.mardojai.ForgeSparks\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-20 17:51-0500\n"
-"PO-Revision-Date: 2025-07-21 22:03+0000\n"
-"Last-Translator: Rafael Mardojai CM <mardojai.cardenas@gmail.com>\n"
+"PO-Revision-Date: 2026-12-22 05:51+0000\n"
+"Last-Translator: Rafael Mardojai CM "
+"<rafaelmardojai@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/forge-sparks/"
 "forge-sparks/es/>\n"
 "Language: es\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. TRANSLATORS: Don't translate, only transliterate if needed
 #: data/com.mardojai.ForgeSparks.desktop.in.in:3
@@ -165,34 +166,29 @@ msgid "General"
 msgstr "General"
 
 #: src/shortcuts-dialog.blp:10
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Open Menu"
 msgstr "Abrir menú"
 
 #: src/shortcuts-dialog.blp:15
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Reload Notifications"
-msgstr "No hay notificaciones que mostrar"
+msgstr "Recargar notificaciones"
 
 #: src/shortcuts-dialog.blp:20
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Preferences"
-msgstr "_Preferencias"
+msgstr "Preferencias"
 
 #: src/shortcuts-dialog.blp:25
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Accounts"
 msgstr "Cuentas"
 
 #: src/shortcuts-dialog.blp:30
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Keyboard Shortcuts"
-msgstr "Atajos del _teclado"
+msgstr "Atajos del teclado"
 
 #: src/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
@@ -244,13 +240,12 @@ msgstr ""
 "i> y <i>read:user</i> concedidos."
 
 #: src/forges/forgejo.ts:33
-#, fuzzy
 msgid ""
 "Forge Sparks requires the <i>read:issue</i>, <i>write:notification</i>, "
 "<i>read:user</i> and <i>read:repository</i> scopes granted."
 msgstr ""
 "Forge Sparks requiere los ámbitos <i>read:issue</i>, <i>write:notification</"
-"i> y <i>read:user</i> concedidos."
+"i> , <i>read:user</i> y <i>read:repository</i> concedidos."
 
 #: src/forges/gitlab.ts:26
 msgid ""
