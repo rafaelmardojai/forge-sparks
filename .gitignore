@@ -6,7 +6,6 @@
 _build
 build
 builddir
-flatpak
 node_modules/
 repo
 install

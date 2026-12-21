@@ -1,7 +1,7 @@
 {
-    "id": "com.mardojai.ForgeSparksDevel",
+    "id": "com.mardojai.ForgeSparks",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "master",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "sdk-extensions": ["org.freedesktop.Sdk.Extension.node26", "org.freedesktop.Sdk.Extension.typescript"],
     "build-options": {
@@ -25,7 +25,8 @@
                 {
                     "type": "git",
                     "url": "https://gitlab.gnome.org/GNOME/blueprint-compiler",
-                    "branch": "main"
+                    "tag": "v0.22.2",
+                    "commit": "ed35ac74de0c1bb1f5e852410b97edd1f08904c9"
                 }
             ]
         },
@@ -44,17 +45,12 @@
         {
             "name": "forge-sparks",
             "buildsystem": "meson",
-            "build-options": {
-                "build-args": ["--share=network"]
-            },
             "builddir": true,
-            "run-tests": true,
-            "config-opts": ["-Dprofile=development"],
+            "config-opts": ["-Dcachedir=/run/build/forge-sparks/npm-cache"],
             "sources": [
                 {
                     "type": "dir",
-                    "path": ".",
-                    "skip": ["node_modules"]
+                    "path": "../../."
                 }
             ]
         }
