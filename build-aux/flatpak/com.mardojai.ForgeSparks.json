@@ -23,6 +23,7 @@
             "builddir": true,
             "config-opts": ["-Dcachedir=/run/build/forge-sparks/npm-cache"],
             "sources": [
+                "generated-sources.json",
                 {
                     "type": "dir",
                     "path": "../../."
