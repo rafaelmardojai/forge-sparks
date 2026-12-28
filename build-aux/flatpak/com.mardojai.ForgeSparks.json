@@ -21,13 +21,13 @@
             "name": "forge-sparks",
             "buildsystem": "meson",
             "builddir": true,
-            "config-opts": ["-Dcachedir=/run/build/forge-sparks/npm-cache"],
+            "config-opts": ["-Dcachedir=/run/build/forge-sparks/flatpak-node/npm-cache"],
             "sources": [
-                "generated-sources.json",
                 {
                     "type": "dir",
                     "path": "../../."
-                }
+                },
+                "generated-sources.json"
             ]
         }
     ]
