@@ -42,6 +42,17 @@
   </screenshots>
 
   <releases>
+    <release version="1.1.0" date="2026-12-27">
+      <description translate="no">
+        <ul>
+          <li>Ported to TypeScript</li>
+          <li>Use new GNOME 48 shortcuts dialog</li>
+          <li>Fixes and improvements for Forgejo notifications</li>
+          <li>Performance improvements for notification fetching and updates</li>
+          <li>Bug fixes</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2025-07-29">
       <description translate="no">
         <ul>

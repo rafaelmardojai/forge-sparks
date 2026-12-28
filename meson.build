@@ -1,6 +1,6 @@
 project(
   'forge-sparks',
-  version: '1.0.1',
+  version: '1.1.0',
   meson_version: '>= 0.63.0',
   license: 'MIT',
 )
