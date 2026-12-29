@@ -3,6 +3,7 @@
         "target": "es2020",
         "module": "es2020",
         "moduleResolution": "bundler",
+        "rootDir": "./src",
 
         "lib": ["es2021"],
         "types": [
