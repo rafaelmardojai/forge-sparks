@@ -51,7 +51,7 @@ endif
 
 npm = find_program('npm')
 npm_ci = custom_target(
-  command: [npm, 'ci', '--cache', cachedir],
+  command: [npm, 'ci', '--prefix', meson.project_source_root(), '--cache', cachedir],
   console: true,
   depend_files: files('package-lock.json'),
   output: 'npm-ci',
